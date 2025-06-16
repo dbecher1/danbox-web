@@ -1,0 +1,58 @@
+<div class="flex justify-center w-screen h-full">
+    <div
+        id="home-container"
+        class="w-full min-w-sm max-w-xl mt-12 bg-slate-800 px-16 py-10 rounded-lg shadow-md"
+    >
+        <form
+            id="home-input-wrapper"
+            phx-change="update_form"
+            phx-submit="submit_form"
+            class="flex flex-col gap-8"
+        >
+            <div id="room-code-wrapper" class="flex flex-col gap-2">
+                <label for="room-code-input" class="px-2 font-bold">
+                    ROOM CODE
+                </label>
+                <input
+                    type="text"
+                    id="room-code-input"
+                    name="room_code"
+                    placeholder="ENTER 4-LETTER CODE"
+                    autocomplete="off"
+                    value={@room_code}
+                    maxlength={@code_length}
+                    class="bg-gray-700 rounded-sm h-8 p-3 border-1 border-slate-600/80 focus:shadow-md focus:bg-gray-600 shadow-gray-800 font-semibold"
+                />
+            </div>
+            <div id="name-wrapper" class="flex flex-col gap-2">
+                <div
+                    id="name-label-count"
+                    class="w-full flex justify-between px-2 font-bold"
+                >
+                    <label for="name-input" class="">
+                        NAME
+                    </label>
+                    <span class={"#{if @char_count == 0, do: "text-red-500", else: ""}"}>
+                        {@char_count}
+                    </span>
+                </div>
+                <input
+                    type="text"
+                    id="name-input"
+                    name="user_name"
+                    value={@user_name}
+                    placeholder="ENTER YOUR NAME"
+                    autocomplete="off"
+                    maxlength={@max_char_count}
+                    class="bg-gray-700 rounded-sm h-8 p-3 border-1 border-slate-600/80 focus:shadow-md focus:bg-gray-600 shadow-gray-800 font-semibold"
+                />
+            </div>
+            <input
+                type="submit"
+                value="PLAY"
+                disabled={@submit_disabled}
+                class="disabled:bg-slate-600 disabled:text-slate-400 bg-blue-800 py-1 px-12 rounded-md mx-auto font-semibold"
+            />
+        </form>
+    </div>
+</div>
