@@ -5,8 +5,8 @@ defmodule DboxWeb.Router do
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash
-    plug :put_root_layout, html: {DboxWeb.Layouts, :root}
     plug :put_layout, html: {DboxWeb.Layouts, :app}
+    plug :put_root_layout, html: {DboxWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
   end
@@ -20,28 +20,19 @@ defmodule DboxWeb.Router do
 
     get "/about", PageController, :home
 
+
     live_session :default, layout: {DboxWeb.Layouts, :app} do
-
       live "/", HomeLive.Index
-
-      live "/sessions", SessionLive.Index, :index
-      live "/sessions/new", SessionLive.Form, :new
-      live "/sessions/:id", SessionLive.Show, :show
-      live "/sessions/:id/edit", SessionLive.Form, :edit
-
-      live "/players", PlayerLive.Index, :index
-      live "/players/new", PlayerLive.Form, :new
-      live "/players/:id", PlayerLive.Show, :show
-      live "/players/:id/edit", PlayerLive.Form, :edit
+      live "/bee", BeeLive.Index
     end
-
 
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", DboxWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", DboxWeb do
+    pipe_through :api
+
+    post "/generate_code", GameController, :generate
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:dbox, :dev_routes) do

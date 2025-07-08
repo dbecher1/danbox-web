@@ -1,20 +1,50 @@
 defmodule Dbox.Game.Player do
-  use Ecto.Schema
-  import Ecto.Changeset
+  use Ash.Resource,
+    domain: Dbox.Game,
+    data_layer: AshSqlite.DataLayer
 
-  @primary_key {:id, :binary_id, autogenerate: true}
-  @foreign_key_type :binary_id
-  schema "players" do
-    field :display_name, :string
-    field :session_id, :binary_id
+  sqlite do
+    table "players"
+    repo Dbox.Repo
+  end
+
+  actions do
+    defaults [:read, :destroy]
+
+    create :connect do
+      accept [:user_name, :token, :session_id]
+    end
+  end
+
+  attributes do
+    uuid_primary_key :id
+
+    attribute :user_name, :string do
+      allow_nil? false
+      public? true
+    end
+
+    attribute :token, :string do
+      allow_nil? false
+      public? true
+    end
+
+    attribute :game_type, :atom do
+      constraints [one_of: [:bee, :other]]
+      default :bee
+      allow_nil? false
+      public? true
+    end
 
     timestamps(type: :utc_datetime)
   end
 
-  @doc false
-  def changeset(player, attrs) do
-    player
-    |> cast(attrs, [:display_name])
-    |> validate_required([:display_name])
+  relationships do
+    belongs_to :session, Dbox.Game.Session
   end
+
+  identities do
+    identity :unique_player, [:token]
+  end
+
 end

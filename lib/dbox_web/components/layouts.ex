@@ -11,7 +11,7 @@ defmodule DboxWeb.Layouts do
 
   embed_templates "layouts/*"
 
-  def app(assigns) do
+  def app_(assigns) do
     ~H"""
     <header class="navbar px-4 sm:px-6 lg:px-8">
       <div class="flex-1">

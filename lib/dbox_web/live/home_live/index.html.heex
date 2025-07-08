@@ -1,3 +1,9 @@
+<.popup
+    title={@disconnect_text}
+    b1_text="Okay"
+    show={@show_disconnect_popup}
+/>
+
 <div class="flex justify-center w-screen h-full">
     <div
         id="home-container"
@@ -49,7 +55,7 @@
             </div>
             <input
                 type="submit"
-                value="PLAY"
+                value={if @reconnect, do: "RECONNECT", else: "PLAY"}
                 disabled={@submit_disabled}
                 class="disabled:bg-slate-600 disabled:text-slate-400 bg-blue-800 py-1 px-12 rounded-md mx-auto font-semibold"
             />

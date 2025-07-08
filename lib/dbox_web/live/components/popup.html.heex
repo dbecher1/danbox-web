@@ -1,0 +1,33 @@
+<div
+    :if={@show}
+    class="absolute z-1 w-screen h-screen flex bg-black/30 transition-opacity duration-300 ease-in-out"
+    id="modal-box-parent"
+    phx-hook="fadeOutHook"
+    phx-update="ignore"
+>
+    <div
+        class="m-auto bg-slate-500 py-6 px-16 flex flex-col gap-4 shadow-lg rounded-xl"
+        id="modal-box"
+        phx-hook="preventFadeOut"
+    >
+        <div class="text-xl text-center">
+            {@title}
+        </div>
+        <div :if={@b2_text} id="two-buttons" class="flex flex-row">
+            <div id="confirm-button">
+                {@b1_text}
+            </div>
+            <div id="">
+                {@b2_text}
+            </div>
+        </div>
+        <button :if={@b2_text == nil}
+            id="one-button"
+            data-parent-id="modal-box-parent"
+            phx-hook="fadeOutParentElement"
+            class="mx-auto bg-blue-500 hover:bg-blue-400 py-1 px-4 rounded-md text-sm"
+        >
+            {@b1_text}
+        </button>
+    </div>
+</div>

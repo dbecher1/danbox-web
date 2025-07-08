@@ -14,10 +14,12 @@ defmodule Dbox.Application do
        repos: Application.fetch_env!(:dbox, :ecto_repos), skip: skip_migrations?()},
       {DNSCluster, query: Application.get_env(:dbox, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Dbox.PubSub},
+      {Registry, keys: :unique, name: Dbox.PlayerRegistry},
       # Start a worker by calling: Dbox.Worker.start_link(arg)
       # {Dbox.Worker, arg},
       # Start to serve requests, typically the last entry
-      DboxWeb.Endpoint
+      {DboxWeb.PlayerTracker, [name: DboxWeb.PlayerTracker, pubsub_server: Dbox.PubSub]},
+      DboxWeb.Endpoint,
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
