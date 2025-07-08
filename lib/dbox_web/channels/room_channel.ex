@@ -6,13 +6,14 @@ defmodule DboxWeb.RoomChannel do
   require Ash.Query
   require Logger
 
+  intercept ["to-client"]
+
   @impl true
-  @spec join(<<_::40, _::_*8>>, map(), Phoenix.Socket.t()) :: {:ok, Phoenix.Socket.t()}
   def join("room:" <> room_id, %{}, socket) do
     socket = socket
       |> assign(:code, room_id)
       |> assign(:players, %{})
-    Logger.info("Client ID " <> socket.join_ref <> " has created room " <> socket.topic)
+    Logger.info("Client ID " <> socket.join_ref <> " has created " <> socket.topic)
     send(self(), :after_join)
     {:ok, socket}
   end
@@ -29,6 +30,12 @@ defmodule DboxWeb.RoomChannel do
 
   def handle_info({:leave, username, _meta}, socket) do
     push(socket, "player_leave", %{username: username})
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_out("to-client", %{event: "guess", guess: guess}, socket) do
+    push(socket, "guess", %{guess: guess})
     {:noreply, socket}
   end
 
@@ -60,10 +67,22 @@ defmodule DboxWeb.RoomChannel do
   end
 
   @impl true
+  def handle_in("to-client", _payload, socket) do
+    IO.puts("YAY!!!!!")
+    {:noreply, socket}
+  end
+
+  @impl true
   def handle_in("getwords", %{"player_count" => players, "grade" => grade} = payload, socket) do
     IO.inspect(payload, label: "Getwords received: ")
     words = WordBank.get_random_from(players, grade)
     push(socket, "words", %{words: words})
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_in("gamestart", _payload, socket) do
+    broadcast_from!(socket, "gamestart", %{})
     {:noreply, socket}
   end
 

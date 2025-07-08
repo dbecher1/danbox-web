@@ -7,18 +7,18 @@ defmodule Dbox.WordBank do
   end
 
   @word_map %{
-          1 => :first,
-          2 => :second,
-          3 => :third,
-          4 => :fourth,
-          5 => :fifth,
-          6 => :sixth,
-          7 => :seventh,
-          8 => :eighth,
-          9 => :ninth,
-          10 => :tenth,
-          11 => :eleventh,
-          12 => :twelfth,
+    1 => :first,
+    2 => :second,
+    3 => :third,
+    4 => :fourth,
+    5 => :fifth,
+    6 => :sixth,
+    7 => :seventh,
+    8 => :eighth,
+    9 => :ninth,
+    10 => :tenth,
+    11 => :eleventh,
+    12 => :twelfth,
   }
 
   def get_random_from(number \\ 3, grade \\ 5) do

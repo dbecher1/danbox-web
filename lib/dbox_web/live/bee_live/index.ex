@@ -1,47 +1,50 @@
 defmodule DboxWeb.BeeLive.Index do
-  use DboxWeb, :live_view
-  use DboxWeb, :html
-  alias DboxWeb.PlayerTracker
+  # live view is used in live_common
+  use DboxWeb, :live_common
+  alias DboxWeb.BeeLive.States
 
   def mount(_params, _session, socket) do
+    socket = socket
+      |> assign(:state, :lobby_waiting)
+    #  |> assign(:state, :game_turn)
+      |> assign(:guess, "")
+      |> assign(:submit_disabled, true)
     {:ok, socket}
   end
 
-  def handle_params(params, _uri, socket) do
-    room_code = params["room_code"]
-    user_name = params["user_name"]
+  def render(assigns), do: States.render_state(assigns)
 
-    topic = "room:#{room_code}"
-    DboxWeb.Endpoint.subscribe(topic)
-    PlayerTracker.track(self(), topic, user_name)
-
+  def handle_info(%{event: "gamestart", payload: %{}}, socket) do
     socket = socket
-      |> assign(:user_name, user_name)
-      |> assign(:room_code, room_code)
-      |> assign(:test_value, "no value")
+      |> assign(:state, :game_waiting)
+      {:noreply, socket}
+  end
+
+  def handle_info(%{event: "turnstart", payload: %{player: player}}, %{assigns: %{user_name: user_name}} = socket) when player == user_name do
+    socket = socket
+      |> assign(:state, :game_turn)
+      |> assign(:guess, "")
     {:noreply, socket}
   end
 
-  def handle_info(%{event: "disconnect", payload: %{reason: reason}}, socket) do
-    # The user session is cleaned up by the controller, so we just have to take care of redirecting here
-    socket = socket |> assign(:internal_nav, true)
-    {:noreply, push_navigate(socket, to: ~p"/?disconnect=#{true}&reason=#{reason}")}
-  end
+  def handle_info(%{event: "turnstart", payload: %{player: _player}}, socket), do: {:noreply, socket}
 
-  def handle_info(%{event: "turnstart", payload: %{player: player}}, socket) do
-    if socket.assigns.user_name == player do
-      IO.puts("This is my turn!")
-    else
-      IO.puts("This is not my turn")
-    end
+  def handle_event("update_form", %{"guess" => guess}, socket) do
+    disabled = String.length(guess) == 0
+    socket = socket
+      |> assign(:guess, guess)
+      |> assign(:submit_disabled, disabled)
     {:noreply, socket}
   end
 
-  def handle_info({:join, _username, _meta}, socket) do
-    {:noreply, socket}
-  end
-
-  def handle_info({:leave, _username, %{phx_ref: _phx_ref}}, socket) do
+  def handle_event("submit_form", %{"guess" => guess}, socket) do
+    topic = "room:#{socket.assigns.room_code}"
+    IO.puts(topic)
+    DboxWeb.Endpoint.broadcast_from!(self(), topic, "to-client", %{event: "guess", guess: guess})
+    socket = socket
+      |> assign(:guess, "")
+      |> assign(:submit_disabled, true)
+      |> assign(:state, :game_turn)
     {:noreply, socket}
   end
 

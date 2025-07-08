@@ -1,18 +1,7 @@
-# Dbox
+# DanBox (WIP) - Web Component and Server
 
-To start your Phoenix server:
+This is the web component of my project to make a platform to build phone-controlled party games, following the model put forth by Jackbox.TV. This project has doubled as my avenue for learning the incredible Phoenix framework, so there's been quite a bit of bumps in the road and some growing pains with that.
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+My vision as I build this out for initially just my one game is to be able to scale this up for an arbitrary amount of games. I have some ideas for games that are pretty ambitious - so making a little spelling bee game is just a stepping stone.
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
-
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
-
-## Learn more
-
-* Official website: https://www.phoenixframework.org/
-* Guides: https://hexdocs.pm/phoenix/overview.html
-* Docs: https://hexdocs.pm/phoenix
-* Forum: https://elixirforum.com/c/phoenix-forum
-* Source: https://github.com/phoenixframework/phoenix
+The gameplay loop for that initial game I'd estimate at being roughly 80% done. 

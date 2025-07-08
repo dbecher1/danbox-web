@@ -105,6 +105,32 @@ defmodule DboxWeb do
     end
   end
 
+  # sets up the state of live view instances (or rather, game instances) in a way that would be reusable between them
+  def live_common do
+    quote do
+      use DboxWeb, :live_view
+
+      def handle_params(%{"room_code" => room_code, "user_name" => user_name}, _uri, socket) do
+        topic = "room:#{room_code}"
+        DboxWeb.Endpoint.subscribe(topic)
+        DboxWeb.PlayerTracker.track(self(), topic, user_name)
+        socket = socket
+          |> assign(:user_name, user_name)
+          |> assign(:room_code, room_code)
+        {:noreply, socket}
+      end
+
+      def handle_info(%{event: "disconnect", payload: %{reason: reason}}, socket) do
+        # The user session is cleaned up by the controller, so we just have to take care of redirecting here
+        socket = socket |> assign(:internal_nav, true)
+        {:noreply, push_navigate(socket, to: ~p"/?disconnect=#{true}&reason=#{reason}")}
+      end
+      def handle_info({%{event: "to-client"}}, socket), do: {:noreply, socket}
+      def handle_info({:join, _username, _meta}, socket), do: {:noreply, socket}
+      def handle_info({:leave, _username, _meta}, socket), do: {:noreply, socket}
+    end
+  end
+
   @doc """
   When used, dispatch to the appropriate controller/live_view/etc.
   """

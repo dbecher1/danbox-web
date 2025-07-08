@@ -1,0 +1,38 @@
+<div class="flex justify-center w-screen h-full">
+    <div
+        class="w-full min-w-sm max-w-xl mt-12 bg-slate-800 px-16 py-10 rounded-lg shadow-md"
+    >
+        <form
+            phx-change="update_form"
+            phx-submit="submit_form"
+            class="flex flex-col gap-8"
+        >
+            <div id="guess-wrapper" class="flex flex-col gap-2">
+                <div
+                    id="name-label-count"
+                    class="w-full flex justify-between px-2 font-bold"
+                >
+                    <label for="name-input" class="">
+                        Enter your guess
+                    </label>
+                </div>
+                <input
+                    type="text"
+                    id="guess-input"
+                    name="guess"
+                    value={@guess}
+                    placeholder="ENTER YOUR GUESS"
+                    autocomplete="off"
+                    maxlength={30}
+                    class="bg-gray-700 rounded-sm h-8 p-3 border-1 border-slate-600/80 focus:shadow-md focus:bg-gray-600 shadow-gray-800 font-semibold"
+                />
+            </div>
+            <input
+                type="submit"
+                value={"SUBMIT GUESS"}
+                disabled={@submit_disabled}
+                class="disabled:bg-slate-600 disabled:text-slate-400 bg-blue-800 py-1 px-12 rounded-md mx-auto font-semibold"
+            />
+        </form>
+    </div>
+</div>
