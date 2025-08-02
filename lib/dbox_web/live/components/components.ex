@@ -1,5 +1,6 @@
 defmodule DboxWeb.Components do
   use DboxWeb, :html
+  use Phoenix.Component
   embed_templates "/*"
 
   def disconnect_message(reason) do
@@ -14,5 +15,6 @@ defmodule DboxWeb.Components do
   attr :b1_text, :string, required: true
   attr :b2_text, :string, default: nil
   attr :show, :boolean, default: false
+  attr :update, :string, default: "ignore"
   def popup(assigns)
 end

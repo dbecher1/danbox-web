@@ -125,7 +125,7 @@ defmodule DboxWeb do
         socket = socket |> assign(:internal_nav, true)
         {:noreply, push_navigate(socket, to: ~p"/?disconnect=#{true}&reason=#{reason}")}
       end
-      def handle_info({%{event: "to-client"}}, socket), do: {:noreply, socket}
+      def handle_info(%{event: "to-client", payload: _payload}, socket), do: {:noreply, socket}
       def handle_info({:join, _username, _meta}, socket), do: {:noreply, socket}
       def handle_info({:leave, _username, _meta}, socket), do: {:noreply, socket}
     end
