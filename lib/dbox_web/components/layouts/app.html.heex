@@ -1,4 +1,23 @@
-<div>
-App Layout
-</div>
-{@inner_content}
+<header class='bg-primary shadow-md p-4'>
+    <div class='grid grid-cols-3'>
+        <div class='col-start-2 uppercase font-bold tracking-wide text-primary-content text-xl text-center'>
+            Danbox Games
+        </div>
+        <div class='col-start-3'>
+            <div class='ml-auto size-fit'>
+                <.theme_toggle />
+            </div>
+        </div>
+    </div>
+
+
+</header>
+<main class='flex-1'>
+    {@inner_content}
+</main>
+<footer class='footer sm:footer-vertical p-2 bg-neutral text-neutral-content'>
+    <div class='text-[8pt]'>
+        <div>The Jackbox name and brand is &copy; 2025 Jackbox Games, All rights reserved.<br>The name "Danbox" is taken as inspiration and is strictly a temporary name while the software is still in a pre-alpha state.</div>
+        <div>&copy; 2025 Daniel Becher</div>
+    </div>
+</footer>

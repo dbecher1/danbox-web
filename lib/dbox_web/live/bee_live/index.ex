@@ -30,7 +30,7 @@ defmodule DboxWeb.BeeLive.Index do
       |> assign(:current_grade, nil)
       |> assign(:guessing_player, nil)
       |> assign(:show_confirm, false)
-    {:ok, socket, layout: {DboxWeb.Layouts, :bee}}
+    {:ok, socket}
   end
 
   def render(%{state: state} = assigns) when state in @states, do: apply(__MODULE__, state, [assigns])
@@ -79,12 +79,6 @@ defmodule DboxWeb.BeeLive.Index do
     socket = socket
       |> assign(:guess, guess)
       |> assign(:submit_disabled, disabled)
-    {:noreply, socket}
-  end
-
-  def _handle_event("submit_form", %{"guess" => _guess}, %{assigns: %{state: state}} = socket) when state == :game_turn do
-    socket = socket
-      |> assign(:show_confirm, true)
     {:noreply, socket}
   end
 

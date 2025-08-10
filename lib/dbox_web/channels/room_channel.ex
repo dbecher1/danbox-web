@@ -14,15 +14,11 @@ defmodule DboxWeb.RoomChannel do
       |> assign(:code, room_id)
       |> assign(:players, %{})
     Logger.info("Client ID " <> socket.join_ref <> " has created " <> socket.topic)
-    send(self(), :after_join)
+    #send(self(), :after_join)
     {:ok, socket}
   end
 
   @impl true
-  def handle_info(:after_join, socket) do
-    {:noreply, socket}
-  end
-
   def handle_info({:join, username, _meta}, socket) do
     push(socket, "player_join", %{username: username})
     {:noreply, socket}
